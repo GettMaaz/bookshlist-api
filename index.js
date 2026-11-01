@@ -1,8 +1,10 @@
 const express = require('express')   // načti knihovnu Express
+const cors = require('cors')
 const { Pool } = require('pg')
 const app = express()                // vytvoř aplikaci (server)
 
 app.use(express.json())
+app.use(cors({ origin: 'http://localhost:5173' }))
 
 const pool = new Pool({
   host: 'localhost',
@@ -29,13 +31,13 @@ app.post('/wishlists', async (req, res) => {
 
 app.post('/wishlists/:id/books', async (req, res) => {
   try {
-    const {key, title} = req.body
+    const {key, title, author_name, cover_i} = req.body
     if(!key || !title) {
       return res.status(400).json({ error: 'Key a title jsou povinne'})
     }
     await pool.query(
-      'INSERT INTO books (key, title) VALUES ($1, $2) ON CONFLICT (key) DO NOTHING',
-    [key, title]
+      'INSERT INTO books (key, title, author_name, cover_i) VALUES ($1, $2, $3, $4) ON CONFLICT (key) DO NOTHING',
+    [key, title, author_name, cover_i]
     )
     const result = await pool.query(
       'INSERT INTO wishlist_books (wishlist_id, book_key) VALUES ($1, $2) ON CONFLICT (wishlist_id, book_key) DO NOTHING',
