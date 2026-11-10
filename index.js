@@ -16,11 +16,14 @@ const pool = new Pool({
 app.post('/wishlists', async (req, res) => {
   try {
     if(!req.body.name){
-      return res.status(400).json({ error: 'Name je povinne' })
+      return res.status(400).json({ error: 'name je povinne' })
+    }
+    if (!req.body.owner) {
+      return res.status(400).json({ error: 'owner je povinny' })
     }
     const result = await pool.query(
-      'INSERT INTO wishlists (name) VALUES ($1) RETURNING name, id',
-      [req.body.name]
+      'INSERT INTO wishlists (name, owner) VALUES ($1, $2) RETURNING name, id',
+      [req.body.name, req.body.owner]
     )
     res.status(201).json(result.rows[0])
   } catch (err) {
