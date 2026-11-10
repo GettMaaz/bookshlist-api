@@ -67,8 +67,14 @@ app.get('/ping', (req, res) => {     // když přijde GET na adresu /ping...
 })
 
 app.get('/wishlists', async (req, res) => {
-  try { 
-      const result = await pool.query('SELECT id, name FROM wishlists')
+  try {
+      const { owner } = req.query
+      if (!owner) {
+        return res.status(400).json({ error: 'owner je povinny' })
+      }
+      const result = await pool.query('SELECT id, name FROM wishlists WHERE owner = $1',
+        [owner]
+      )
       res.json(result.rows)
     } catch (err) {
       console.error(err)
