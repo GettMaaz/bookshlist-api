@@ -125,9 +125,12 @@ app.patch('/wishlists/:id', async (req, res) => {
     if(!req.body.name){
       return res.status(400).json({ error: 'Name je povinne' })
     }
+    if (!req.body.owner) {
+      return res.status(400).json({ error: 'owner je povinny' })
+    }
     const result = await pool.query(
-      'UPDATE wishlists SET name = $1 WHERE id = $2 RETURNING id, name',
-      [req.body.name, req.params.id]
+      'UPDATE wishlists SET name = $1 WHERE id = $2 AND owner = $3 RETURNING id, name',
+      [req.body.name, req.params.id, req.body.owner]
     )
     if(result.rows.length === 0){
       return res.status(404).json({ error: 'Wishlist nenalezen' })
