@@ -84,14 +84,17 @@ app.get('/wishlists', async (req, res) => {
 
 app.get('/wishlists/:id', async (req, res) => {
   try {
-  const result = await pool.query(
-    'SELECT id, name FROM wishlists WHERE id = $1',
-    [req.params.id]
-  )
-  if(result.rows.length === 0){
-    return res.status(404).json({ error: 'Wishlist nenalezen' })
-  }
-  res.json(result.rows[0])
+    if (!req.query.owner) {
+      return res.status(400).json({ error: 'owner je povinny' })
+    }
+    const result = await pool.query(
+      'SELECT id, name FROM wishlists WHERE id = $1 AND owner = $2',
+      [req.params.id, req.query.owner]
+    )
+    if(result.rows.length === 0){
+      return res.status(404).json({ error: 'Wishlist nenalezen' })
+    }
+    res.json(result.rows[0])
   } catch (err) {
     console.error(err)
     if (err.code === '22P02') {
