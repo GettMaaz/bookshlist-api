@@ -34,9 +34,16 @@ app.post('/wishlists', async (req, res) => {
 
 app.post('/wishlists/:id/books', async (req, res) => {
   try {
-    const {key, title, author_name, cover_i} = req.body
-    if(!key || !title) {
-      return res.status(400).json({ error: 'Key a title jsou povinne'})
+    const {key, title, author_name, cover_i, owner} = req.body
+    if(!key || !title || !owner) {
+      return res.status(400).json({ error: 'Key, title a owner jsou povinne'})
+    }
+    const control = await pool.query(
+      'SELECT id FROM wishlists WHERE id = $1 AND owner = $2',
+      [req.params.id, owner]
+    )
+    if (control.rows.length === 0) {
+      return res.status(404).json({ error: 'Wishlist nenalezen' })
     }
     await pool.query(
       'INSERT INTO books (key, title, author_name, cover_i) VALUES ($1, $2, $3, $4) ON CONFLICT (key) DO NOTHING',
