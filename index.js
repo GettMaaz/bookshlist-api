@@ -105,10 +105,13 @@ app.get('/wishlists/:id', async (req, res) => {
 })
 
 app.get('/wishlists/:id/books', async (req, res) => {
-  try { 
+  try {
+    if (!req.query.owner) {
+      return res.status(400).json({ error: 'owner je povinny' })
+    }
     const result = await pool.query(
-      'SELECT b.* FROM wishlist_books AS wb JOIN books AS b ON wb.book_key = b.key WHERE wb.wishlist_id = $1',
-      [req.params.id]
+      'SELECT b.* FROM wishlist_books AS wb JOIN books AS b ON wb.book_key = b.key JOIN wishlists AS w ON wb.wishlist_id = w.id WHERE wb.wishlist_id = $1 AND w.owner = $2',
+      [req.params.id, req.query.owner]
     )
     res.json(result.rows)
   } catch (err) {
