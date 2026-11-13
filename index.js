@@ -176,10 +176,13 @@ app.delete('/wishlists/:id', async (req, res) => {
 })
 
 app.delete('/wishlists/:id/books/:key', async (req, res) => {
-  try { 
+  try {
+    if (!req.query.owner) {
+      return res.status(400).json({ error: 'owner je povinny' })
+    }
     const result = await pool.query(
-      'DELETE FROM wishlist_books WHERE wishlist_id = $1 AND book_key = $2',
-      [req.params.id, req.params.key]
+      'DELETE FROM wishlist_books WHERE wishlist_id = $1 AND book_key = $2 AND wishlist_id IN (SELECT id FROM wishlists WHERE owner = $3)',
+      [req.params.id, req.params.key, req.query.owner]
     )
     if(result.rowCount === 0){
       return res.status(404).json({ error: 'wishlist neobsahuje tuto knihu'})
