@@ -201,6 +201,8 @@ app.delete('/wishlists/:id/books/:key', async (req, res) => {
   }
 })
 
-app.listen(3000, () => {             // spusť server na portu 3000
-  console.log('Server běží na http://localhost:3000')
+const PORT = process.env.PORT || 4000
+
+app.listen(PORT, () => {             // spusť server na portu 3000
+  console.log(`Server běží na portu ${PORT}`)
 })
