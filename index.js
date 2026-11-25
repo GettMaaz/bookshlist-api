@@ -6,12 +6,16 @@ const app = express()                // vytvoř aplikaci (server)
 app.use(express.json())
 app.use(cors({ origin: 'http://localhost:5173' }))
 
-const pool = new Pool({
-  host: 'localhost',
-  user: 'jakub',
-  password: process.env.DB_PASSWORD,
-  database: 'bookshlist',
-})
+const pool = new Pool(
+  process.env.DATABASE_URL
+  ? { connectionString: process.env.DATABASE_URL } 
+  : {
+    host: 'localhost',
+    user: 'jakub',
+    password: process.env.DB_PASSWORD,
+    database: 'bookshlist',
+   }
+)
 
 app.post('/wishlists', async (req, res) => {
   try {
