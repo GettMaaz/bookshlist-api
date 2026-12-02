@@ -4,7 +4,7 @@ const { Pool } = require('pg')
 const app = express()                // vytvoř aplikaci (server)
 
 app.use(express.json())
-app.use(cors({ origin: 'http://localhost:5173' }))
+app.use(cors({ origin: ['http://localhost:5173', 'https://bookshlist.vercel.app'] }))
 
 const pool = new Pool(
   process.env.DATABASE_URL
