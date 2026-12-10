@@ -47,7 +47,7 @@ npm install
 1. Create a database named `bookshlist` and run the schema:
 
 ```bash
-psql -d bookshlist -f schema.sql
+psql -U jakub -h localhost -d bookshlist -f schema.sql
 ```
 
 2. Create a `.env` file (it is in `.gitignore`):

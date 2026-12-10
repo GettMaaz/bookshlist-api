@@ -1,7 +1,7 @@
 # bookshlist-api
 
-REST API pro BookShlist (wishlisty s knihami). Frontend běží zvlášť na
-http://localhost:5173 (CORS je povolený jen pro tuhle adresu).
+REST API pro BookShlist (wishlisty s knihami). Frontend běží zvlášť
+(CORS je povolený jen pro http://localhost:5173 a https://bookshlist.vercel.app).
 
 ## Stack
 - Node.js 22, CommonJS (`require`), Express 5
@@ -18,4 +18,4 @@ http://localhost:5173 (CORS je povolený jen pro tuhle adresu).
 
 ## Konfigurace
 - `.env` je v `.gitignore`, obsahuje `DB_PASSWORD`. Nikdy necommitovat.
-- DB: localhost, uživatel `jakub`, databáze `bookshlist` (zatím natvrdo v `index.js`)
+- DB: pokud existuje proměnná prostředí `DATABASE_URL` (na Renderu s Neonem), použije se jako `connectionString`, jinak výchozí lokální hodnoty: localhost, uživatel `jakub`, databáze `bookshlist`, heslo z `DB_PASSWORD`
